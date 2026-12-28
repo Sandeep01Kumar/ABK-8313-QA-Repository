@@ -17,6 +17,8 @@ app.get('/good-evening', (req, res) => {
   res.end('Good evening\n');
 });
 
-app.listen(port, hostname, () => {
+const server = app.listen(port, hostname);
+
+server.once('listening', () => {
   console.log(`Server running at http://${hostname}:${port}/`);
 });
